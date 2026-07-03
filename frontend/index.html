@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisGuard™ - AI Credit Card Fraud Prevention Shield</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Decorative Glows -->
+    <div class="bg-glow bg-glow-purple"></div>
+    <div class="bg-glow bg-glow-blue"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-wrapper">
+                    <i data-lucide="shield-check" class="logo-icon text-glow-indigo"></i>
+                </div>
+                <div>
+                    <h1>AegisGuard<span class="gradient-text">™</span></h1>
+                    <p class="subtitle">AI-Powered Credit Card Fraud Detection Shield</p>
+                </div>
+            </div>
+            <div class="system-status">
+                <span class="status-dot pulsing-green"></span>
+                <span class="status-text">Core ML Model Active</span>
+            </div>
+        </header>
+
+        <!-- Presets Bar -->
+        <section class="presets-section">
+            <div class="section-title-wrapper">
+                <i data-lucide="zap" class="section-title-icon text-purple"></i>
+                <h2>Simulation Center</h2>
+                <span class="help-tooltip" title="Quickly populate the form with realistic test data templates">
+                    <i data-lucide="help-circle"></i>
+                </span>
+            </div>
+            <div class="presets-grid">
+                <button class="preset-card btn-preset" data-preset="genuine">
+                    <span class="preset-icon safe-icon"><i data-lucide="shopping-cart"></i></span>
+                    <span class="preset-name">Normal Grocery Purchase</span>
+                    <span class="preset-desc">Low amount, trusted device, local category</span>
+                </button>
+                <button class="preset-card btn-preset" data-preset="suspicious_travel">
+                    <span class="preset-icon warning-icon"><i data-lucide="plane"></i></span>
+                    <span class="preset-name">Foreign Travel Splurge</span>
+                    <span class="preset-desc">High amount, location mismatch, travel category</span>
+                </button>
+                <button class="preset-card btn-preset" data-preset="high_risk_tech">
+                    <span class="preset-icon risk-icon"><i data-lucide="laptop"></i></span>
+                    <span class="preset-name">Late Night Tech Buying</span>
+                    <span class="preset-desc">Unsafe device, 3 AM transaction, high velocity</span>
+                </button>
+                <button class="preset-card btn-preset" data-preset="youth_velocity">
+                    <span class="preset-icon velocity-icon"><i data-lucide="activity"></i></span>
+                    <span class="preset-name">Youthful Micro-transact</span>
+                    <span class="preset-desc">Younger cardholder, high velocity, food category</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Split Layout -->
+        <div class="dashboard-grid">
+            <!-- Left Panel: Form -->
+            <section class="card panel-entry animate-slide-up">
+                <div class="panel-header">
+                    <i data-lucide="sliders-horizontal" class="panel-header-icon"></i>
+                    <h2>Transaction Parameters</h2>
+                </div>
+                <form id="transaction-form" class="transaction-form">
+                    <div class="form-row">
+                        <!-- Amount -->
+                        <div class="form-group flex-2">
+                            <label for="amount">Transaction Amount ($)</label>
+                            <div class="input-wrapper-prefix">
+                                <span class="input-prefix">$</span>
+                                <input type="number" id="amount" name="amount" step="0.01" min="0.10" value="45.99" required placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <!-- Cardholder Age -->
+                        <div class="form-group flex-1">
+                            <label for="cardholder_age">Cardholder Age</label>
+                            <input type="number" id="cardholder_age" name="cardholder_age" min="16" max="110" value="34" required placeholder="Age">
+                        </div>
+                    </div>
+
+                    <!-- Transaction Hour -->
+                    <div class="form-group">
+                        <div class="slider-header">
+                            <label for="transaction_hour">Transaction Hour</label>
+                            <span class="slider-value" id="hour-badge">12:00 PM (Noon)</span>
+                        </div>
+                        <input type="range" id="transaction_hour" name="transaction_hour" min="0" max="23" value="12" class="range-slider">
+                        <div class="slider-ticks">
+                            <span>12 AM</span>
+                            <span>6 AM</span>
+                            <span>12 PM</span>
+                            <span>6 PM</span>
+                            <span>11 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- Velocity -->
+                        <div class="form-group">
+                            <label for="velocity_last_24h">Velocity (Last 24 Hours)</label>
+                            <div class="number-stepper">
+                                <button type="button" class="btn-step" id="step-down"><i data-lucide="minus"></i></button>
+                                <input type="number" id="velocity_last_24h" name="velocity_last_24h" min="0" max="100" value="2" required>
+                                <button type="button" class="btn-step" id="step-up"><i data-lucide="plus"></i></button>
+                            </div>
+                            <small class="helper-text">Number of transactions in last 24h</small>
+                        </div>
+
+                        <!-- Merchant Category -->
+                        <div class="form-group">
+                            <label for="merchant_category">Merchant Category</label>
+                            <div class="select-wrapper">
+                                <select id="merchant_category" name="merchant_category" required>
+                                    <option value="Grocery">Grocery</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Food">Food / Dining</option>
+                                    <option value="Travel">Travel & Flight</option>
+                                    <option value="Other">Other Category</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="select-arrow"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Device Trust Score -->
+                    <div class="form-group">
+                        <div class="slider-header">
+                            <label for="device_trust_score">Device Trust Score</label>
+                            <span class="slider-value text-green" id="trust-badge">0.95 / 1.00 (High)</span>
+                        </div>
+                        <input type="range" id="device_trust_score" name="device_trust_score" min="0.0" max="1.0" step="0.01" value="0.95" class="range-slider slider-trust">
+                        <div class="slider-labels">
+                            <span class="text-danger">Untrusted</span>
+                            <span class="text-warning">Suspicious</span>
+                            <span class="text-success">Secure</span>
+                        </div>
+                    </div>
+
+                    <!-- Toggle Switched Flags -->
+                    <div class="toggle-container">
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <span class="toggle-title">Foreign Transaction</span>
+                                <span class="toggle-desc">Is transaction located in a foreign country?</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="foreign_transaction" name="foreign_transaction">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <span class="toggle-title">Location Mismatch</span>
+                                <span class="toggle-desc">Does location mismatch registered billing address?</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="location_mismatch" name="location_mismatch">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-submit" id="btn-submit">
+                        <span class="btn-text">Run Security Scan</span>
+                        <i data-lucide="shield-alert" class="btn-icon"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Panel: Results & Visualization -->
+            <section class="card panel-results animate-slide-up" style="animation-delay: 0.1s;">
+                <div class="panel-header">
+                    <i data-lucide="radar" class="panel-header-icon"></i>
+                    <h2>Risk Analysis Screen</h2>
+                </div>
+
+                <!-- Empty State -->
+                <div id="results-empty" class="results-state flex-column active">
+                    <div class="empty-icon-pulse">
+                        <i data-lucide="shield" class="large-icon text-muted"></i>
+                    </div>
+                    <h3>Awaiting Transaction</h3>
+                    <p>Enter the transaction parameters on the left or select a preset template to scan for fraud risks.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div id="results-loading" class="results-state flex-column">
+                    <div class="scanning-circle">
+                        <div class="scanning-beam"></div>
+                        <i data-lucide="fingerprint" class="scan-icon text-indigo"></i>
+                    </div>
+                    <h3>Executing AI Evaluation...</h3>
+                    <p>Comparing metrics against fraud patterns in our trained network model...</p>
+                </div>
+
+                <!-- Results Output State -->
+                <div id="results-content" class="results-state flex-column">
+                    <!-- Dynamic Alert Banner -->
+                    <div id="verdict-banner" class="verdict-banner">
+                        <div class="verdict-icon-container">
+                            <i id="verdict-icon" data-lucide="shield-check" class="verdict-icon"></i>
+                        </div>
+                        <div class="verdict-details">
+                            <h3 id="verdict-title">Genuine Transaction</h3>
+                            <p id="verdict-subtitle">Verified & Approved</p>
+                        </div>
+                    </div>
+
+                    <!-- Probability Visualization -->
+                    <div class="gauges-row">
+                        <!-- Fraud Gauge -->
+                        <div class="gauge-card">
+                            <div class="gauge-svg-container">
+                                <svg class="gauge-ring-svg" viewBox="0 0 100 100">
+                                    <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                                    <circle id="fraud-gauge-fill" class="gauge-fill color-fraud" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                                </svg>
+                                <div class="gauge-content">
+                                    <span class="gauge-number" id="fraud-percent">0%</span>
+                                </div>
+                            </div>
+                            <span class="gauge-label">Fraud Probability</span>
+                        </div>
+
+                        <!-- Genuine Gauge -->
+                        <div class="gauge-card">
+                            <div class="gauge-svg-container">
+                                <svg class="gauge-ring-svg" viewBox="0 0 100 100">
+                                    <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                                    <circle id="genuine-gauge-fill" class="gauge-fill color-genuine" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                                </svg>
+                                <div class="gauge-content">
+                                    <span class="gauge-number" id="genuine-percent">100%</span>
+                                </div>
+                            </div>
+                            <span class="gauge-label">Genuine Probability</span>
+                        </div>
+                    </div>
+
+                    <!-- Risk Factors Details -->
+                    <div class="risk-factors-card">
+                        <div class="card-subtitle-wrapper">
+                            <i data-lucide="alert-triangle" class="text-orange small-icon"></i>
+                            <h4>Risk Diagnostics & Flagged Items</h4>
+                        </div>
+                        <ul id="risk-factors-list" class="risk-factors-list">
+                            <!-- Populated dynamically via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="verdict-action-row">
+                        <div class="action-recommendation">
+                            <span class="recommendation-header">System Action Recommendation:</span>
+                            <strong id="action-verdict-text" class="text-success">APPROVE TRANSACTION</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Analytics and Log Panel -->
+        <section class="card panel-analytics animate-slide-up" style="animation-delay: 0.2s;">
+            <div class="panel-header header-with-actions">
+                <div class="header-left">
+                    <i data-lucide="bar-chart-3" class="panel-header-icon"></i>
+                    <h2>Historical Security Ledger</h2>
+                </div>
+                <button type="button" class="btn-secondary" id="btn-clear-history">
+                    <i data-lucide="trash-2"></i> Clear Ledger
+                </button>
+            </div>
+
+            <!-- Counters Grid -->
+            <div class="counters-grid">
+                <div class="counter-card card-glow-indigo">
+                    <span class="counter-label">Transactions Scanned</span>
+                    <span class="counter-value" id="count-total">0</span>
+                    <i data-lucide="scan" class="counter-bg-icon"></i>
+                </div>
+                <div class="counter-card card-glow-danger">
+                    <span class="counter-label">Fraud Alerts Blocked</span>
+                    <span class="counter-value text-danger" id="count-fraud">0</span>
+                    <i data-lucide="shield-alert" class="counter-bg-icon"></i>
+                </div>
+                <div class="counter-card card-glow-success">
+                    <span class="counter-label">Genuine Approved</span>
+                    <span class="counter-value text-success" id="count-genuine">0</span>
+                    <i data-lucide="check-circle" class="counter-bg-icon"></i>
+                </div>
+                <div class="counter-card card-glow-warning">
+                    <span class="counter-label">Alert Conversion Rate</span>
+                    <span class="counter-value text-warning" id="rate-fraud">0.0%</span>
+                    <i data-lucide="percent" class="counter-bg-icon"></i>
+                </div>
+            </div>
+
+            <!-- History Table -->
+            <div class="table-container">
+                <table class="history-table" id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Amount</th>
+                            <th>Age</th>
+                            <th>Hour</th>
+                            <th>Category</th>
+                            <th>Device Score</th>
+                            <th>Flags</th>
+                            <th>Verdict</th>
+                            <th style="width: 80px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <!-- Populated dynamically via JS -->
+                        <tr class="no-records-row">
+                            <td colspan="9" class="text-center text-muted">No transactions scanned in this session.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2026 AegisGuard AI Security. Secured by FastAPI Backend Neural Classifier Model.</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i data-lucide="info" class="toast-icon"></i>
+        <span class="toast-message" id="toast-message">Message here</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
